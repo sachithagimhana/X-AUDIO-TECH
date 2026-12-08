@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Checkout — X AUDIO TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            gunmetal: '#18181D',
+            amberpro: '#F59E0B',
+            crimsonpro: '#EF4444',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased">
+
+  <div id="site-header"></div>
+
+  <section class="pt-32 pb-10 border-b border-white/10 bg-acoustic-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-mono uppercase tracking-[0.25em] text-amber-400">Order &amp; Dispatch</span>
+      <h1 class="font-display text-4xl font-bold text-white mt-2">Your Audio Rig Cart</h1>
+    </div>
+  </section>
+
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Cart Items -->
+      <div class="lg:col-span-7 space-y-4">
+        <div id="full-cart-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Checkout Form -->
+      <div id="checkout" class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-display text-2xl font-bold text-white">Order Summary</h2>
+
+        <div class="space-y-2 text-sm border-b border-white/10 pb-4">
+          <div class="flex justify-between text-zinc-400">
+            <span>Equipment Subtotal</span>
+            <span id="co-subtotal" class="font-mono text-white">LKR 0</span>
+          </div>
+          <div class="flex justify-between text-zinc-400">
+            <span>Courier / Heavy Freight</span>
+            <span id="co-shipping" class="font-mono text-amber-400">Free Showroom Pickup</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-white pt-2">
+            <span>Total</span>
+            <span id="co-total" class="font-mono text-xl text-amber-400">LKR 0</span>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Full Name</label>
+            <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Mobile / WhatsApp Number</label>
+            <input type="tel" required placeholder="077 XXX XXXX" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Delivery Option</label>
+            <select id="co-delivery" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="0">Showroom Pickup (Nugegoda, Colombo) — Free</option>
+              <option value="2500">Colombo &amp; Suburbs Express Delivery (+LKR 2,500)</option>
+              <option value="4500">Islandwide Heavy Audio Freight (+LKR 4,500)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Delivery Address (if shipping)</label>
+            <textarea rows="2" placeholder="Street address &amp; nearest landmark..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+          <button type="submit" class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-[0_0_25px_rgba(245,158,11,0.35)]">
+            Place Order Reservation
+          </button>
+        </form>
+
+        <div id="order-confirmed" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+          <div class="font-display font-bold text-emerald-300 text-base">Order Reservation Confirmed!</div>
+          <p class="text-xs text-zinc-300">Reference ID: <span id="order-ref" class="font-mono text-amber-400"></span>. Our Colombo team will confirm stock &amp; dispatch via WhatsApp/Call.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const listEl = document.getElementById("full-cart-list");
+      const subEl = document.getElementById("co-subtotal");
+      const shipEl = document.getElementById("co-shipping");
+      const totalEl = document.getElementById("co-total");
+      const deliverySel = document.getElementById("co-delivery");
+
+      function renderFullCart() {
+        const cart = window.XAudioCart.getCart();
+        const subtotal = window.XAudioCart.total();
+        const shipping = cart.length ? Number(deliverySel.value) : 0;
+
+        subEl.textContent = window.formatLKR(subtotal);
+        shipEl.textContent = shipping === 0 ? "Free Pickup" : window.formatLKR(shipping);
+        totalEl.textContent = window.formatLKR(subtotal + shipping);
+
+        if (!cart.length) {
+          listEl.innerHTML = `
+            <div class="glass-panel rounded-3xl p-10 text-center space-y-4">
+              <p class="font-display text-xl font-bold text-white">Your audio cart is empty</p>
+              <p class="text-sm text-zinc-400">Add a subwoofer, slot-ported baffle, or custom box build to get started.</p>
+              <div class="flex justify-center gap-3 pt-2">
+                <a href="products.html" class="px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-sm">Browse Catalog</a>
+                <a href="custom-builds.html" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold text-sm">Custom Baffle Builder</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = cart
+          .map(
+            (item) => `
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <img src="${item.image}" alt="${item.name}" class="w-24 h-24 rounded-xl object-cover bg-zinc-900 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h3 class="font-display font-bold text-lg text-white truncate">${item.name}</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">${item.finish} · ${item.impedance}</p>
+              <p class="font-mono text-sm text-amber-400 mt-2">${window.formatLKR(item.price)} each</p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+              <div class="inline-flex items-center rounded-xl bg-zinc-950 border border-white/10">
+                <button type="button" onclick="XAudioCart.updateQty('${item.key}', -1); window.refreshFullCart();" class="px-3 py-1.5 text-zinc-300 hover:text-white">-</button>
+                <span class="px-2.5 font-mono text-sm text-white">${item.qty}</span>
+                <button type="button" onclick="XAudioCart.updateQty('${item.key}', 1); window.refreshFullCart();" class="px-3 py-1.5 text-zinc-300 hover:text-white">+</button>
+              </div>
+              <div class="font-mono font-bold text-white min-w-[100px] text-right">${window.formatLKR(item.price * item.qty)}</div>
+              <button type="button" onclick="XAudioCart.remove('${item.key}'); window.refreshFullCart();" class="text-zinc-500 hover:text-red-400 p-1.5">✕</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      window.refreshFullCart = renderFullCart;
+      deliverySel.addEventListener("change", renderFullCart);
+
+      document.getElementById("checkout-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!window.XAudioCart.count()) {
+          if (window.showXAudioToast) window.showXAudioToast("Add at least one item before checking out.");
+          return;
+        }
+        const ref = "XAT-" + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById("order-ref").textContent = ref;
+        document.getElementById("order-confirmed").classList.remove("hidden");
+        window.XAudioCart.clear();
+        renderFullCart();
+        e.target.reset();
+      });
+
+      renderFullCart();
+    });
+  </script>
+</body>
+</html>

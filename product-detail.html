@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Specifications — X AUDIO TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            gunmetal: '#18181D',
+            amberpro: '#F59E0B',
+            crimsonpro: '#EF4444',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased">
+
+  <div id="site-header"></div>
+
+  <main class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-8">
+      <a href="index.html" class="hover:text-amber-400">Home</a>
+      <span>/</span>
+      <a href="products.html" class="hover:text-amber-400">Catalog</a>
+      <span>/</span>
+      <span id="crumb-name" class="text-amber-400 truncate">Loading...</span>
+    </nav>
+
+    <!-- Product Showcase -->
+    <div id="product-detail-shell" class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Gallery -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 aspect-[4/3]">
+          <img id="detail-main-img" src="" alt="" class="w-full h-full object-cover" />
+          <span id="detail-badge" class="hidden absolute top-4 left-4 px-3 py-1 rounded-lg bg-amber-500 text-zinc-950 text-xs font-mono font-bold uppercase tracking-wider"></span>
+        </div>
+        <div id="detail-thumbs" class="grid grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Info & Configurator -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <span id="detail-category" class="text-xs font-mono uppercase tracking-[0.25em] text-amber-400"></span>
+          <h1 id="detail-name" class="font-display text-3xl sm:text-4xl font-bold text-white mt-2"></h1>
+          <div class="flex items-baseline gap-4 mt-4">
+            <span id="detail-price" class="font-mono text-3xl font-bold text-amber-400"></span>
+            <span id="detail-old-price" class="font-mono text-base text-zinc-500 line-through"></span>
+          </div>
+        </div>
+
+        <p id="detail-desc" class="text-zinc-300 leading-relaxed text-sm sm:text-base"></p>
+
+        <!-- Key Acoustic Highlights -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] font-mono text-zinc-400">RMS / PEAK</div>
+            <div id="spec-power-short" class="font-display font-bold text-white text-sm mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] font-mono text-zinc-400">FREQUENCY</div>
+            <div id="spec-freq-short" class="font-display font-bold text-white text-sm mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="text-[11px] font-mono text-zinc-400">SENSITIVITY</div>
+            <div id="spec-sens-short" class="font-display font-bold text-white text-sm mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Variant Selectors -->
+        <div class="space-y-4 pt-2 border-t border-white/10">
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Cabinet / Cone Finish</label>
+            <div id="finish-options" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Impedance Configuration</label>
+            <div id="impedance-options" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <div class="inline-flex items-center rounded-xl bg-zinc-900 border border-white/10 h-12">
+            <button id="qty-minus" type="button" class="px-4 text-zinc-300 hover:text-white text-lg">-</button>
+            <span id="qty-val" class="px-3 font-mono text-white font-semibold">1</span>
+            <button id="qty-plus" type="button" class="px-4 text-zinc-300 hover:text-white text-lg">+</button>
+          </div>
+
+          <button id="add-detail-btn" type="button" class="flex-1 min-w-[200px] h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-[0_0_25px_rgba(245,158,11,0.3)]">
+            Add to Your Rig
+          </button>
+
+          <a id="whatsapp-order-btn" href="contact.html" class="h-12 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm inline-flex items-center justify-center transition">
+            Ask Acoustic Engineer
+          </a>
+        </div>
+
+        <!-- Full Technical Table -->
+        <div class="glass-panel rounded-2xl p-5 mt-6">
+          <h2 class="font-display font-bold text-white text-base mb-4">Technical Specifications</h2>
+          <dl id="full-spec-table" class="divide-y divide-white/10 text-sm"></dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <section class="mt-20 pt-14 border-t border-white/10">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Pair With Other Gear</h2>
+        <a href="products.html" class="text-sm text-amber-400 hover:underline">View All →</a>
+      </div>
+      <div id="related-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = window.XAUDIO_PRODUCTS || [];
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const product = products.find((p) => p.id === id) || products[0];
+      if (!product) return;
+
+      document.title = `${product.name} — X AUDIO TECH`;
+      document.getElementById("crumb-name").textContent = product.name;
+      document.getElementById("detail-category").textContent = product.categoryLabel;
+      document.getElementById("detail-name").textContent = product.name;
+      document.getElementById("detail-price").textContent = window.formatLKR(product.price);
+      document.getElementById("detail-old-price").textContent = product.oldPrice ? window.formatLKR(product.oldPrice) : "";
+      document.getElementById("detail-desc").textContent = product.description;
+
+      document.getElementById("spec-power-short").textContent = `${product.rms}W / ${product.peak}W`;
+      document.getElementById("spec-freq-short").textContent = product.freq;
+      document.getElementById("spec-sens-short").textContent = product.sensitivity;
+
+      const mainImg = document.getElementById("detail-main-img");
+      mainImg.src = product.image;
+      mainImg.alt = product.name;
+
+      const badge = document.getElementById("detail-badge");
+      if (product.badge) {
+        badge.textContent = product.badge;
+        badge.classList.remove("hidden");
+      }
+
+      const thumbs = document.getElementById("detail-thumbs");
+      thumbs.innerHTML = (product.gallery || [product.image])
+        .map(
+          (src, idx) => `
+        <button type="button" data-img="${src}" class="thumb-btn rounded-xl overflow-hidden border ${
+            idx === 0 ? "border-amber-500" : "border-white/10"
+          } h-20 bg-zinc-900">
+          <img src="${src}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `
+        )
+        .join("");
+
+      thumbs.querySelectorAll(".thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mainImg.src = btn.getAttribute("data-img");
+          thumbs.querySelectorAll(".thumb-btn").forEach((b) => b.classList.replace("border-amber-500", "border-white/10"));
+          btn.classList.replace("border-white/10", "border-amber-500");
+        });
+      });
+
+      let selectedFinish = (product.finishes && product.finishes[0]) || "Standard Matte";
+      let selectedImpedance = (product.impedances && product.impedances[0]) || product.impedance;
+      let qty = 1;
+
+      function renderVariantButtons(containerId, list, current, onPick) {
+        const host = document.getElementById(containerId);
+        host.innerHTML = (list || [])
+          .map(
+            (val) => `
+          <button type="button" data-val="${val}" class="px-3.5 py-2 rounded-xl text-xs font-medium border transition ${
+              val === current
+                ? "bg-amber-500/15 border-amber-500 text-amber-300"
+                : "bg-white/5 border-white/10 text-zinc-300 hover:bg-white/10"
+            }">${val}</button>
+        `
+          )
+          .join("");
+        host.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            onPick(b.getAttribute("data-val"));
+            renderVariantButtons(containerId, list, b.getAttribute("data-val"), onPick);
+          });
+        });
+      }
+
+      renderVariantButtons("finish-options", product.finishes, selectedFinish, (v) => (selectedFinish = v));
+      renderVariantButtons("impedance-options", product.impedances, selectedImpedance, (v) => (selectedImpedance = v));
+
+      document.getElementById("qty-minus").addEventListener("click", () => {
+        if (qty > 1) qty--;
+        document.getElementById("qty-val").textContent = qty;
+      });
+      document.getElementById("qty-plus").addEventListener("click", () => {
+        qty++;
+        document.getElementById("qty-val").textContent = qty;
+      });
+
+      document.getElementById("add-detail-btn").addEventListener("click", () => {
+        window.XAudioCart.add(product.id, qty, {
+          finish: selectedFinish,
+          impedance: selectedImpedance
+        });
+      });
+
+      const specRows = [
+        ["Driver / Class", product.size],
+        ["RMS Power Handling", `${product.rms} Watts RMS`],
+        ["Peak Burst Power", `${product.peak} Watts Peak`],
+        ["Impedance Options", product.impedance],
+        ["Frequency Response", product.freq],
+        ["Enclosure / Architecture", product.enclosure],
+        ["Outer Dimensions", product.dimensions],
+        ["Net Weight", product.weight]
+      ];
+      document.getElementById("full-spec-table").innerHTML = specRows
+        .map(
+          ([k, v]) => `
+        <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+          <dt class="text-zinc-400">${k}</dt>
+          <dd class="font-mono text-zinc-100 sm:text-right">${v}</dd>
+        </div>
+      `
+        )
+        .join("");
+
+      const related = products.filter((p) => p.id !== product.id).slice(0, 3);
+      document.getElementById("related-grid").innerHTML = related
+        .map(
+          (p) => `
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col">
+          <a href="product-detail.html?id=${p.id}" class="h-48 bg-zinc-900 overflow-hidden block">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+          </a>
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <a href="product-detail.html?id=${p.id}" class="font-display font-bold text-sm text-white hover:text-amber-400 truncate block">${p.name}</a>
+              <span class="font-mono text-xs text-amber-400">${window.formatLKR(p.price)}</span>
+            </div>
+            <button type="button" onclick="XAudioCart.add('${p.id}')" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold shrink-0">+ Add</button>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>

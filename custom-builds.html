@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Baffle Builder &amp; Box Estimator — X AUDIO TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            gunmetal: '#18181D',
+            amberpro: '#F59E0B',
+            crimsonpro: '#EF4444',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased">
+
+  <div id="site-header"></div>
+
+  <section class="pt-32 pb-12 border-b border-white/10 bg-acoustic-grid hero-radial-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-mono uppercase tracking-[0.25em] text-amber-400">Bespoke Acoustic Lab</span>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2">Custom Baffle Box Builder</h1>
+      <p class="text-zinc-400 max-w-2xl mt-3">
+        Configure a custom-tuned enclosure tailored for your car boot, pickup cab, home cinema, or DJ stage rig. Real-time volume, tuning Hz, and LKR estimate.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Configurator Form -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-display text-2xl font-bold text-white">1. Enclosure Specifications</h2>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Application / Vehicle</label>
+            <select id="cb-app" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="Sedan / Hatchback Boot">Sedan / Hatchback Boot</option>
+              <option value="SUV / Jeep Trunk">SUV / Jeep Trunk</option>
+              <option value="Pickup Double-Cab Behind Seat">Pickup Double-Cab Behind Seat</option>
+              <option value="Home Theater / Studio Room">Home Theater / Studio Room</option>
+              <option value="Pro PA / Outdoor Stage">Pro PA / Outdoor Stage</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Enclosure Architecture</label>
+            <select id="cb-type" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="Slot-Ported">Slot-Ported (Deep Daily SPL)</option>
+              <option value="Sealed">Sealed (Tight Studio Accuracy)</option>
+              <option value="4th-Order Bandpass">4th-Order Bandpass (Acrylic Show Box)</option>
+              <option value="Folded Horn">Folded Horn (Maximum Outdoor Throw)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Subwoofer Driver Size</label>
+            <select id="cb-size" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="10">10&quot; Woofer</option>
+              <option value="12" selected>12&quot; Woofer</option>
+              <option value="15">15&quot; Woofer</option>
+              <option value="18">18&quot; Pro Stage Woofer</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Number of Drivers</label>
+            <select id="cb-count" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="1">Single Driver (1x)</option>
+              <option value="2">Dual Driver (2x)</option>
+              <option value="4">Quad Wall Array (4x)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Timber / Cabinet Grade</label>
+            <select id="cb-wood" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="18mm High-Density MDF">18mm High-Density MDF</option>
+              <option value="22mm Void-Free Baltic Birch">22mm Void-Free Baltic Birch (+LKR 14,000)</option>
+              <option value="36mm Double-Baffle Competition Birch">36mm Double-Baffle Competition (+LKR 24,000)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Exterior Finish</label>
+            <select id="cb-finish" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="Charcoal Acoustic Carpet">Charcoal Acoustic Carpet</option>
+              <option value="Matte Black Raptor Bedliner">Matte Black Raptor Bedliner (+LKR 7,500)</option>
+              <option value="Acrylic Window + Amber LED">Acrylic Window + Amber LED (+LKR 16,000)</option>
+              <option value="Natural Satin Wood Veneer">Natural Satin Wood Veneer (+LKR 12,000)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-zinc-400 uppercase">Target Port Tuning Frequency</span>
+            <span id="cb-hz-label" class="text-amber-400 font-bold">33 Hz</span>
+          </div>
+          <input id="cb-hz" type="range" min="24" max="48" value="33" class="w-full" />
+          <div class="flex justify-between text-[11px] font-mono text-zinc-500">
+            <span>24 Hz (Lows / Hair Trick)</span>
+            <span>33 Hz (Balanced Street)</span>
+            <span>48 Hz (SPL Peak)</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Include X Audio Tech Subwoofer Drivers?</label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-zinc-950 border border-white/10 cursor-pointer">
+              <input type="radio" name="cb-loaded" value="empty" checked class="accent-amber-500" />
+              <div>
+                <div class="text-sm font-semibold text-white">Empty CNC Baffle Only</div>
+                <div class="text-xs text-zinc-400">Custom cutout for your own woofers</div>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-zinc-950 border border-white/10 cursor-pointer">
+              <input type="radio" name="cb-loaded" value="loaded" class="accent-amber-500" />
+              <div>
+                <div class="text-sm font-semibold text-white">Loaded With X-Series Drivers</div>
+                <div class="text-xs text-zinc-400">Pre-wired &amp; gasket sealed ready</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Custom Dimensions / Car Model Notes (Optional)</label>
+          <textarea id="cb-notes" rows="3" placeholder="e.g., Toyota Aqua 2016 trunk, max width 880mm, driver model Obsidian X12..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+      </div>
+
+      <!-- Live Acoustic Blueprint Summary -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6 border border-amber-500/30">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Live Blueprint Estimate</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 font-mono text-xs">CNC Ready</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-white/10 h-48 bg-zinc-900 relative">
+            <img id="cb-preview-img" src="assets/images/baffle-ported.jpg" alt="Custom Baffle Preview" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+            <div id="cb-preview-caption" class="absolute bottom-3 left-4 text-xs font-mono text-white"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="text-[11px] font-mono text-zinc-400">NET AIR VOLUME</div>
+              <div id="cb-volume" class="font-display font-bold text-lg text-white mt-1">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="text-[11px] font-mono text-zinc-400">TUNING / F3</div>
+              <div id="cb-tuning" class="font-display font-bold text-lg text-amber-400 mt-1">--</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-zinc-950 border border-white/10 col-span-2">
+              <div class="text-[11px] font-mono text-zinc-400">ESTIMATED OUTER FOOTPRINT</div>
+              <div id="cb-dims" class="font-mono text-sm text-zinc-200 mt-1">--</div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-zinc-400">Estimated Build Price</div>
+              <div id="cb-price" class="font-mono text-3xl font-bold text-white mt-0.5">LKR 0</div>
+            </div>
+            <div class="text-right text-xs font-mono text-zinc-400">
+              Lead Time:<br />
+              <span class="text-amber-400">4–6 Working Days</span>
+            </div>
+          </div>
+
+          <button id="cb-add-cart" type="button" class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-[0_0_25px_rgba(245,158,11,0.35)]">
+            Add Custom Build to Cart
+          </button>
+          <p class="text-[11px] text-center text-zinc-500">
+            Our engineers verify exact boot clearance &amp; Thiele-Small driver parameters before cutting wood.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const appEl = document.getElementById("cb-app");
+      const typeEl = document.getElementById("cb-type");
+      const sizeEl = document.getElementById("cb-size");
+      const countEl = document.getElementById("cb-count");
+      const woodEl = document.getElementById("cb-wood");
+      const finishEl = document.getElementById("cb-finish");
+      const hzEl = document.getElementById("cb-hz");
+      const hzLabel = document.getElementById("cb-hz-label");
+      const loadedRadios = document.querySelectorAll('input[name="cb-loaded"]');
+
+      let currentEstimate = {};
+
+      function recalc() {
+        const size = Number(sizeEl.value);
+        const count = Number(countEl.value);
+        const type = typeEl.value;
+        const wood = woodEl.value;
+        const finish = finishEl.value;
+        const hz = Number(hzEl.value);
+        const loaded = document.querySelector('input[name="cb-loaded"]:checked').value === "loaded";
+
+        hzLabel.textContent = type === "Sealed" ? "Sealed (Qtc 0.707)" : `${hz} Hz`;
+
+        // Base volume per driver (cu.ft)
+        const baseCuFt = { 10: 1.15, 12: 1.85, 15: 3.3, 18: 5.5 }[size];
+        const typeMult = type === "Sealed" ? 0.65 : type === "4th-Order Bandpass" ? 1.45 : type === "Folded Horn" ? 1.7 : 1.0;
+        const cuFt = +(baseCuFt * count * typeMult).toFixed(2);
+        const liters = Math.round(cuFt * 28.3168);
+
+        // Approximate external dimensions in mm
+        const width = Math.min(1200, Math.round((size * 28 + 120) * (count === 1 ? 1.15 : count === 2 ? 2.05 : 2.3)));
+        const height = Math.round(size * 26 + (count === 4 ? 380 : 95));
+        const depth = Math.round(320 + typeMult * 110);
+
+        // Pricing in LKR
+        let boxPrice = (size * 1800 + 9500) * (count === 1 ? 1 : count === 2 ? 1.65 : 2.75);
+        if (type === "4th-Order Bandpass") boxPrice += 18000;
+        if (type === "Folded Horn") boxPrice += 24000;
+        if (wood.includes("Baltic Birch")) boxPrice += 14000;
+        if (wood.includes("36mm")) boxPrice += 24000;
+        if (finish.includes("Raptor")) boxPrice += 7500;
+        if (finish.includes("Acrylic")) boxPrice += 16000;
+        if (finish.includes("Veneer")) boxPrice += 12000;
+
+        const driverPrice = { 10: 32000, 12: 49000, 15: 68000, 18: 92000 }[size];
+        if (loaded) boxPrice += driverPrice * count;
+
+        boxPrice = Math.round(boxPrice / 500) * 500;
+
+        const imgMap = {
+          "Slot-Ported": "assets/images/baffle-ported.jpg",
+          "Sealed": "assets/images/baffle-sealed.jpg",
+          "4th-Order Bandpass": "assets/images/baffle-bandpass.jpg",
+          "Folded Horn": "assets/images/pa-sub-18.jpg"
+        };
+
+        document.getElementById("cb-preview-img").src = imgMap[type] || "assets/images/baffle-ported.jpg";
+        document.getElementById("cb-preview-caption").textContent = `${count}× ${size}" ${type} · ${appEl.value}`;
+        document.getElementById("cb-volume").textContent = `${cuFt} cu.ft (${liters} L)`;
+        document.getElementById("cb-tuning").textContent = type === "Sealed" ? "F3 ~38 Hz" : `${hz} Hz Ported`;
+        document.getElementById("cb-dims").textContent = `~${width} × ${height} × ${depth} mm (W × H × D)`;
+        document.getElementById("cb-price").textContent = window.formatLKR(boxPrice);
+
+        currentEstimate = {
+          id: `custom-${size}-${count}-${type.replace(/\s+/g, "").toLowerCase()}-${loaded ? "loaded" : "empty"}`,
+          name: `Custom ${count}×${size}" ${type} Baffle (${loaded ? "Loaded" : "Empty Box"})`,
+          price: boxPrice,
+          image: imgMap[type] || "assets/images/baffle-ported.jpg",
+          finish: `${finish} / ${wood}`,
+          impedance: type === "Sealed" ? "Sealed Qtc 0.707" : `Tuned @ ${hz}Hz`
+        };
+      }
+
+      [appEl, typeEl, sizeEl, countEl, woodEl, finishEl, hzEl].forEach((el) => el.addEventListener("input", recalc));
+      loadedRadios.forEach((r) => r.addEventListener("change", recalc));
+
+      document.getElementById("cb-add-cart").addEventListener("click", () => {
+        window.XAudioCart.add(currentEstimate.id, 1, {
+          customItem: currentEstimate,
+          finish: currentEstimate.finish,
+          impedance: currentEstimate.impedance
+        });
+      });
+
+      recalc();
+    });
+  </script>
+</body>
+</html>

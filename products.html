@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Subwoofers &amp; Baffles — X AUDIO TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            gunmetal: '#18181D',
+            amberpro: '#F59E0B',
+            crimsonpro: '#EF4444',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased">
+
+  <div id="site-header"></div>
+
+  <!-- Page Banner -->
+  <section class="pt-32 pb-12 border-b border-white/10 bg-acoustic-grid hero-radial-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-mono uppercase tracking-[0.25em] text-amber-400">Official Product Catalog</span>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2">Subwoofers, Baffles &amp; Amplifiers</h1>
+      <p class="text-zinc-400 max-w-2xl mt-3">
+        Filter by acoustic enclosure type, raw driver size, or RMS wattage. Every unit is pressure-tested and wired for peak performance.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filter Bar & Catalog -->
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Category Tabs -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-amber-500 text-zinc-950">All Gear</button>
+        <button data-cat="baffles" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white/5 text-zinc-300 hover:bg-white/10">Baffle Boxes</button>
+        <button data-cat="subwoofers" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white/5 text-zinc-300 hover:bg-white/10">Raw Subwoofers</button>
+        <button data-cat="pa-stage" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white/5 text-zinc-300 hover:bg-white/10">PA &amp; Stage</button>
+        <button data-cat="amplifiers" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition bg-white/5 text-zinc-300 hover:bg-white/10">Amplifiers</button>
+      </div>
+
+      <!-- Search + Sort -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="catalog-search" type="text" placeholder="Search 15&quot;, bandpass, 3000W..." class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <select id="catalog-sort" class="px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm text-zinc-200 focus:outline-none focus:border-amber-500">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rms-desc">Power: Highest RMS</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between mb-6 text-xs font-mono text-zinc-400">
+      <span id="catalog-count">Showing 0 items</span>
+      <a href="custom-builds.html" class="text-amber-400 hover:underline">Need custom dimensions? Open Box Estimator →</a>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    <div id="catalog-empty" class="hidden text-center py-20 glass-panel rounded-2xl">
+      <p class="font-display text-xl text-white">No audio gear matched your search.</p>
+      <p class="text-sm text-zinc-400 mt-1">Try clearing filters or search by driver size (10&quot;, 12&quot;, 15&quot;, 18&quot;).</p>
+      <button id="reset-filters-btn" type="button" class="mt-5 px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 text-sm font-bold">Reset Filters</button>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = window.XAUDIO_PRODUCTS || [];
+      const grid = document.getElementById("catalog-grid");
+      const empty = document.getElementById("catalog-empty");
+      const countEl = document.getElementById("catalog-count");
+      const searchInput = document.getElementById("catalog-search");
+      const sortSelect = document.getElementById("catalog-sort");
+      const catButtons = document.querySelectorAll(".cat-btn");
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let activeCat = urlParams.get("cat") || "all";
+
+      function updateCatButtons() {
+        catButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-cat") === activeCat;
+          btn.className = `cat-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition ${
+            isMatch ? "bg-amber-500 text-zinc-950" : "bg-white/5 text-zinc-300 hover:bg-white/10"
+          }`;
+        });
+      }
+
+      function render() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const sort = sortSelect.value;
+
+        let list = products.filter((p) => {
+          const catOk = activeCat === "all" || p.category === activeCat;
+          const textOk =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q) ||
+            p.size.toLowerCase().includes(q) ||
+            String(p.rms).includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q);
+          return catOk && textOk;
+        });
+
+        if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+        else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+        else if (sort === "rms-desc") list.sort((a, b) => b.rms - a.rms);
+
+        countEl.textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
+
+        if (list.length === 0) {
+          grid.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+
+        grid.innerHTML = list
+          .map(
+            (p) => `
+          <article class="product-card rounded-2xl overflow-hidden flex flex-col">
+            <a href="product-detail.html?id=${p.id}" class="relative h-60 bg-zinc-900 overflow-hidden block">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent"></div>
+              ${
+                p.badge
+                  ? `<span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 text-[11px] font-mono font-bold uppercase tracking-wider">${p.badge}</span>`
+                  : ""
+              }
+              <span class="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-md bg-black/75 border border-white/10 text-[11px] font-mono text-zinc-200">${p.rms}W RMS · ${p.freq}</span>
+            </a>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-amber-400">
+                  <span>${p.categoryLabel}</span>
+                  <span class="text-zinc-400">${p.size}</span>
+                </div>
+                <a href="product-detail.html?id=${p.id}" class="font-display font-bold text-lg text-white hover:text-amber-400 transition block mt-1">${p.name}</a>
+                <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${p.shortDesc}</p>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-mono font-bold text-lg text-white">${window.formatLKR(p.price)}</div>
+                  ${p.oldPrice ? `<div class="font-mono text-xs text-zinc-500 line-through">${window.formatLKR(p.oldPrice)}</div>` : ""}
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="product-detail.html?id=${p.id}" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 transition">Details</a>
+                  <button type="button" onclick="XAudioCart.add('${p.id}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold transition">+ Add</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          updateCatButtons();
+          render();
+        });
+      });
+
+      searchInput.addEventListener("input", render);
+      sortSelect.addEventListener("change", render);
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        activeCat = "all";
+        searchInput.value = "";
+        sortSelect.value = "featured";
+        updateCatButtons();
+        render();
+      });
+
+      updateCatButtons();
+      render();
+    });
+  </script>
+</body>
+</html>

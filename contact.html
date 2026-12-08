@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Showroom — X AUDIO TECH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            gunmetal: '#18181D',
+            amberpro: '#F59E0B',
+            crimsonpro: '#EF4444',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased">
+
+  <div id="site-header"></div>
+
+  <section class="pt-32 pb-12 border-b border-white/10 bg-acoustic-grid hero-radial-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-mono uppercase tracking-[0.25em] text-amber-400">Showroom &amp; Tech Support</span>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mt-2">Talk to Our Acoustic Team</h1>
+      <p class="text-zinc-400 max-w-2xl mt-3">
+        Visit our Colombo showroom for live subwoofer demos, custom boot measurements, or islandwide wholesale/retail inquiries.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <!-- Contact Info -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="glass-panel rounded-3xl p-7 space-y-6">
+          <h2 class="font-display text-2xl font-bold text-white">Colombo Flagship Lab</h2>
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="text-xs font-mono text-amber-400">SHOWROOM &amp; WORKSHOP</div>
+              <div class="text-white font-medium mt-1">No. 142, High Level Road, Nugegoda, Colombo</div>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="text-xs font-mono text-amber-400">PHONE &amp; WHATSAPP ORDERS</div>
+              <div class="text-white font-medium mt-1">+94 77 480 9900 · +94 11 285 4410</div>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="text-xs font-mono text-amber-400">EMAIL</div>
+              <div class="text-white font-medium mt-1">builds@xaudiotech.lk</div>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-950 border border-white/10">
+              <div class="text-xs font-mono text-amber-400">OPENING HOURS</div>
+              <div class="text-white font-medium mt-1">Mon – Sat: 9:30 AM – 7:30 PM · Sun: By Appointment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inquiry Form -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-9">
+        <h2 class="font-display text-2xl font-bold text-white mb-2">Send a Build or Price Inquiry</h2>
+        <p class="text-sm text-zinc-400 mb-6">Tell us your vehicle, room, or amplifier wattage and we will recommend the exact baffle + subwoofer match.</p>
+
+        <form id="contact-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Full Name</label>
+              <input id="cf-name" type="text" required placeholder="e.g., Kavinda Fernando" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Phone / WhatsApp</label>
+              <input id="cf-phone" type="tel" required placeholder="077 XXX XXXX" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1.5">Interest</label>
+              <select id="cf-topic" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500">
+                <option>Buying a Subwoofer + Baffle Combo</option>
+                <option>Custom Vehicle Trunk Enclosure</option>
+                <option>PA / DJ Stage 18&quot; Cabinets</option>
+                <option>Dealer / Wholesale Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1.5">District / Delivery Location</label>
+              <input id="cf-city" type="text" placeholder="e.g., Colombo / Kandy / Kurunegala" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Message &amp; System Details</label>
+            <textarea id="cf-msg" rows="4" required placeholder="Mention your car model, existing amp RMS, or target bass style..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+
+          <button type="submit" class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition shadow-[0_0_25px_rgba(245,158,11,0.3)]">
+            Submit Inquiry
+          </button>
+        </form>
+
+        <div id="contact-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+          Inquiry logged! Our lead acoustic technician will reach out on your provided number shortly.
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <section class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-white text-center mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-3" id="faq-list">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-display font-semibold text-white">
+            <span>Do you deliver custom baffles &amp; subwoofers islandwide?</span>
+            <span class="text-amber-400 font-mono">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-zinc-400">
+            Yes! We ship across all 25 districts in Sri Lanka using reinforced foam-cornered protective packaging within 2–3 working days. Colombo showroom pickup &amp; fitting is also available.
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-display font-semibold text-white">
+            <span>Can you build an empty baffle box for a subwoofer I already own?</span>
+            <span class="text-amber-400 font-mono">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-zinc-400">
+            Absolutely. Share the exact brand/model of your subwoofer and your boot measurements via our Custom Box Builder, and we CNC-cut and tune the enclosure specifically for your woofer.
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-display font-semibold text-white">
+            <span>What warranty comes with X Audio Tech cabinets and woofers?</span>
+            <span class="text-amber-400 font-mono">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-zinc-400">
+            All CNC Baltic birch &amp; MDF cabinets carry a 2-year structural &amp; airtight seal guarantee. Subwoofer drivers and Class-D amplifiers carry a 12-month manufacturer warranty against manufacturing defects.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("contact-success").classList.remove("hidden");
+        e.target.reset();
+        if (window.showXAudioToast) window.showXAudioToast("Inquiry received by X Audio Tech!");
+      });
+
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const body = btn.nextElementSibling;
+          body.classList.toggle("hidden");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
